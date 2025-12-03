@@ -13,9 +13,9 @@ public interface EmployeeDAO {
 
     List<Employee> findByName(String name);
 
-    void update(Employee employee);
+   // void update(Employee employee);
 
-   /* void deleteById(Integer id);
+    void deleteById(Integer id);
 
-    int deleteAll();*/
+    int deleteAll();
 }

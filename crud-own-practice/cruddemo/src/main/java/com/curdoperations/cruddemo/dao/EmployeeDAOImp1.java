@@ -43,13 +43,13 @@ public class EmployeeDAOImp1 implements EmployeeDAO {
         return theQuery.getResultList();
     }
 
-    @Override
+    /*@Override
     @Transactional
     public void update(Employee employee) {
         entityManager.merge(employee);
-    }
+    }*/
 
-    /*@Override
+  @Override
     @Transactional
     public void deleteById(Integer id) {
         Employee emp = entityManager.find(Employee.class, id);
@@ -60,5 +60,5 @@ public class EmployeeDAOImp1 implements EmployeeDAO {
     @Transactional
     public int deleteAll() {
         return entityManager.createQuery("DELETE FROM Employee").executeUpdate();
-    }*/
+    }
 }

@@ -21,9 +21,9 @@ public class CruddemoApplication {
         return runner -> {
             addEmployees(employeeDAO);
             queryForEmployeesByName(employeeDAO, "Saripalli");
-            updateEmployeeExample(employeeDAO, 1);
-            //deleteEmployeeById(employeeDAO, 2);
-            //deleteAllEmployees(employeeDAO);
+            //updateEmployeeExample(employeeDAO, 1);
+            deleteEmployeeById(employeeDAO, 2);
+            deleteAllEmployees(employeeDAO);
             listAllEmployees(employeeDAO);
         };
     }
@@ -46,16 +46,16 @@ public class CruddemoApplication {
         }
     }
 
-    private void updateEmployeeExample(EmployeeDAO employeeDAO, int id) {
+    /*private void updateEmployeeExample(EmployeeDAO employeeDAO, int id) {
         Employee emp = employeeDAO.findById(id);
 
-        // Removed if-else condition here as requested
+
         emp.setEmail("updated.email@example.com");
         employeeDAO.update(emp);
         System.out.println("Updated employee: " + emp);
     }
-
-    /*private void deleteEmployeeById(EmployeeDAO employeeDAO, int id) {
+*/
+    private void deleteEmployeeById(EmployeeDAO employeeDAO, int id) {
         employeeDAO.deleteById(id);
         System.out.println("Deleted employee with id: " + id);
     }
@@ -63,7 +63,7 @@ public class CruddemoApplication {
     private void deleteAllEmployees(EmployeeDAO employeeDAO) {
         int count = employeeDAO.deleteAll();
         System.out.println("Deleted " + count + " employees.");
-    }*/
+    }
 
     private void listAllEmployees(EmployeeDAO employeeDAO) {
         List<Employee> employees = employeeDAO.findAll();
